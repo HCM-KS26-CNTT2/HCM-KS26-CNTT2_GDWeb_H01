@@ -269,3 +269,112 @@ tfoot td {
 
 /* ===== Mục 4.7 (Pha 2): Responsive, mobile-first ===== */
 /* PHA_2 */
+/* ===== 1. MẶC ĐỊNH / 390px (Mobile) ===== */
+.site-header,
+.header-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.nav-links,
+.social-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.card {
+  flex: 0 0 100%;
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.site-footer,
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.newsletter-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* ===== 2. 768px (Tablet) ===== */
+@media (min-width: 768px) {
+  .header-inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  /* Ảnh đầu trải ngang 1 hàng, các ảnh sau xếp 2 cột */
+  .card {
+    flex: 0 0 calc(50% - 8px);
+  }
+
+  .card:first-child {
+    flex: 0 0 100%;
+  }
+
+  .card:first-child img {
+    height: 360px;
+  }
+
+  .footer-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .newsletter-form {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* ===== 3. 1280px (Desktop) ===== */
+@media (min-width: 1280px) {
+  .container,
+  .header-inner,
+  .cards,
+  .footer-inner {
+    max-width: 1140px;
+    margin-inline: auto;
+  }
+
+  /* Ảnh đầu 100%, 3 ảnh còn lại 1 hàng 3 cột */
+  .card {
+    flex: 0 0 calc((100% - 32px) / 3);
+  }
+
+  .card:first-child {
+    flex: 0 0 100%;
+  }
+
+  .card:first-child img {
+    height: 460px;
+  }
+}
